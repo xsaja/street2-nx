@@ -25,7 +25,7 @@ Tested on a Switch (Atmosphère, title mode), handheld and docked:
 
 - Boot, the EA logos, the intro movies, the menus and the modes: Play Now, Rule the Street, Skill Challenges, Create a
   Zone, Rewards
-- Real 16:9, 1280x720 handheld and 1920x1080 docked, with the menus and the scoreboard in their right proportions
+- Real 16:9, with the menus and the scoreboard in their right proportions
 - Matches, with the Gamebreaker and the replays
 - The Switch's buttons and controller in the game's pictures and texts
 - Two players, each with a full controller or a single Joy-Con
