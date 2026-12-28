@@ -279,6 +279,24 @@ DSound_StreamVtable2        = 0
 XPP_GamepadType             = 0x2A11B4
 XPP_MemoryUnitType          = 0x2A1260
 
+# unlock_players and unlock_venues (hooks.cpp): these three functions read a lock themselves, mov cl, [eax+8], instead of
+# asking 0x37DA0. Each hook sits on the test cl, cl that follows and answers "open"; the lock itself is not touched.
+[[hook]]
+at = 0x39B90
+call = "UnlockPlayers"
+
+[[hook]]
+at = 0x39CAA
+call = "UnlockPlayers"
+
+[[hook]]
+at = 0x382B7
+call = "UnlockVenues"
+
+[[hook]]
+at = 0x382E5
+call = "UnlockVenues"
+
 # argument locations in API order for functions a link time code generated library compiled with another
 # convention: a register (eax ebx ecx edx esi edi ebp) or "stack" for the next stack slot, which the callee pops
 [abi]

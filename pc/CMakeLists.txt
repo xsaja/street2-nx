@@ -99,7 +99,9 @@ target_compile_definitions(street2_gen PRIVATE UNICODE _UNICODE _CRT_SECURE_NO_W
 file(GLOB GAME_SOURCES CONFIGURE_DEPENDS ${ROOT}/game/src/*/*.cpp)
 set(IMGUI_COMMON ${imgui_SOURCE_DIR}/imgui.cpp ${imgui_SOURCE_DIR}/imgui_draw.cpp ${imgui_SOURCE_DIR}/imgui_tables.cpp
     ${imgui_SOURCE_DIR}/imgui_widgets.cpp ${imgui_SOURCE_DIR}/backends/imgui_impl_win32.cpp)
-set(VK_SOURCES ${HOST}/vulkan.cpp ${HOST}/vk_shader.cpp ${CMAKE_CURRENT_SOURCE_DIR}/host_win.cpp)
+include(${HOST}/embed_textures.cmake)
+set(VK_SOURCES ${HOST}/vulkan.cpp ${HOST}/vk_shader.cpp ${HOST}/texture_dump.cpp ${HOST}/texture_pack.cpp ${HOST}/picture_sides.cpp ${EMBEDDED_TEXTURES}
+    ${CMAKE_CURRENT_SOURCE_DIR}/host_win.cpp)
 set_source_files_properties(${HOST}/vk_shader.cpp PROPERTIES COMPILE_DEFINITIONS ENABLE_HLSL)
 # the SDK's sources take Vulkan from the Khronos headers, as the Switch build does before NVK
 set_source_files_properties(${VK_SOURCES} ${imgui_SOURCE_DIR}/backends/imgui_impl_vulkan.cpp PROPERTIES
@@ -131,5 +133,5 @@ list(FILTER RUNTIME_VK EXCLUDE REGEX "/gpu/d3d12\.cpp$")
 add_street2(STREET2-vk SOURCES ${RUNTIME_VK} ${VK_SOURCES} ${imgui_SOURCE_DIR}/backends/imgui_impl_vulkan.cpp
           LIBS glslang glslang-default-resource-limits ${VK_LIB})
 # MVP's own D3D12 renderer from the same sources, the reference the captures are compared with
-add_street2(STREET2-d3d12 SOURCES ${XBE_RUNTIME_SOURCES} ${imgui_SOURCE_DIR}/backends/imgui_impl_dx12.cpp
+add_street2(STREET2-d3d12 SOURCES ${XBE_RUNTIME_SOURCES} ${CMAKE_CURRENT_SOURCE_DIR}/host_d3d12.cpp ${imgui_SOURCE_DIR}/backends/imgui_impl_dx12.cpp
           LIBS d3d12 dxgi d3dcompiler)

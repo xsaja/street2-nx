@@ -21,17 +21,20 @@ TGP482's **[XboxXBE-Recomp](https://github.com/TGP482/XboxXBE-Recomp)**, maddog8
 
 ## What works
 
-Tested on a Switch (Atmosphère, title mode), handheld (1280x720):
+Tested on a Switch (Atmosphère, title mode), handheld and docked:
 
-- Boot, the EA logos, the intro movies, the menus and every mode: Play Now, Game Modes, Create a Zone, Rewards,
-  Options, Radio Stations, Rule the Street, Skill Challenges
-- Matches at **60 fps**, with the Gamebreaker and the replays
-- The game's language follows the Switch's system language
+- Boot, the EA logos, the intro movies, the menus and the modes: Play Now, Rule the Street, Skill Challenges, Create a
+  Zone, Rewards
+- Real 16:9, 1280x720 handheld and 1920x1080 docked, with the menus and the scoreboard in their right proportions
+- Matches, with the Gamebreaker and the replays
+- The Switch's buttons and controller in the game's pictures and texts
+- Two players, each with a full controller or a single Joy-Con
+- English or Spanish, following the Switch's system language
 
 ## Installation
 
 > [!TIP]
-> **Installer page: [xsaja.github.io/street2-nx](https://xsaja.github.io/street2-nx/)** (once it is published). Pick your
+> **Installer page: [xsaja.github.io/street2-nx](https://xsaja.github.io/street2-nx/)**. Pick your
 > disc image or game folder, get `street2-nx.zip`, extract it into `sdmc:/switch/`. Everything runs in your browser: your
 > game files are never uploaded.
 
@@ -45,23 +48,56 @@ By hand:
 
 The first start compiles the deko3d shaders (a few seconds of black screen); they are kept in `shadercache/`.
 
+**Updating from 0.1.0:** replace `street2.nro`. Your settings and saved games are kept; a settings file from 0.1.0 is moved
+to the real 16:9 picture once, and *Picture mode* in the in-game menu goes back to the old one.
+
 ## Controls
+
+In the menus A accepts and B goes back. In a match **A shoots, B is the low pass, Y the high pass and X the random trick**.
 
 | Switch | Xbox |
 |---|---|
-| B / A / Y / X | A / B / X / Y (by position: the button the game shows sits where you press) |
+| A / B / X / Y in a match | B / A / Y / X, the buttons in the same place |
+| A / B / X / Y in the menus | A / B / X / Y |
 | L / R | left / right trigger |
 | ZL / ZR | white / black |
 | + / − | Start / Back |
 | sticks, stick clicks | sticks, stick clicks |
 
-`buttons_by_name = true` in the settings maps A/B/X/Y by letter instead.
+`face_buttons = "position"` makes the menus go by place too: B accepts and A goes back. It replaces 0.1.0's
+`buttons_by_name`.
+
+**Single Joy-Cons**, held sideways: the console's controller screen opens on Pick Sides when the connected controllers
+have changed, or from the in-game menu (*Controllers*); press SL and SR on each Joy-Con there. SL and SR are the triggers
+and + or - is Start. Hold the stick clicked in to use it as the trick stick. There is no D-pad, so no taunts.
+
+With the Joy-Cons on the console in use, they are player 1 and a wireless controller is player 2.
+
+## In-game menu
+
+**- and R3** (click the right stick) together open and close it. The game keeps running underneath: pause the match
+first. It changes the picture mode, resolution, filtering, FPS cap, menu buttons, language and controllers, and saves
+what you change. The settings marked * apply the next time the game starts.
+
+It can also open what is still locked. All four are off by default:
+
+| Setting | Opens |
+|---|---|
+| Unlock venues | every venue |
+| Unlock players | the locked legends, to create teams with |
+| Unlock kits | the player creator's locked clothes |
+| Unlock tricks | the tricks made with L or R and the right stick, in matches |
+
+They do not change what you have won: Rewards and the trick book go on showing your real progress, and turned off, what
+you have not won is locked again. Leave the screen and enter it again to see the change.
 
 ## Settings
 
-`street2-settings.toml` beside the NRO, commented. The ones a player may want:
+`street2-settings.toml` beside the NRO, commented. The ones a player may want, most of them in the menu too:
 
 - `language`: `"auto"` (the Switch's) or a language code.
+- `xbox_720p`: `true` by default, the real 16:9 picture; `false` stretches the 480p one, as 0.1.0 did (its settings file is moved to `true` once).
+- `menu_buttons`: what opens the menu, `"minus+r3"` (default), `"l3+r3"` or `"plus+minus"`.
 - `anisotropic_filtering`: 4 by default; 8 or 16 sharpen the ground further, 2 is cheaper.
 - `smaa`: SMAA anti-aliasing, off by default (it costs GPU time; docked it may drop frames).
 - `frame_pacing`: `"vsync"` by default (the screen paces the game); `"timer"` as older builds.
@@ -96,16 +132,22 @@ The installer page is `installer/`, adapted from mvp-nx's (itself from defjam-sw
 - **maddog847**: MVP05 XBE Recomp, whose SDK fixes mvp-nx, street-nx and street2-nx carry
 - **gerisson1996**: BLACK-NX-PORT, the Switch layer
 - **xsaja**: mvp-nx, street-nx and street2-nx
-- **ChanseyIsTheBest**: the deko3d guide of sa2-nx, uam as a library, the Ryujinx fork used for testing
+- **ChanseyIsTheBest**: the deko3d guide of sa2-nx, uam as a library, the Ryujinx fork used for testing, and ReNut's game
+  menu, the idea of the in-game one
 - **fincs**: deko3d and uam; **danfromtico**, **NaGaa95**: mesa-switch and its 26.2.4 build
 - **R-drg**: defjam-sw, whose profiler the Switch profiler is adapted from
 - **Jorge Jimenez et al.**: SMAA
+- **[Kenney](https://kenney.nl)**: Input Prompts (CC0), which the button icons are drawn from
+- **JohnJames29**: the [NX Controller Integration Guide](https://github.com/JohnJames29/NX-Controller-Integration-Guide),
+  followed for how controllers connect
+- Controller picture: **xsaja**
 - Banner, logo and NRO icon: community art from **[SteamGridDB](https://www.steamgriddb.com/)**
 
 Every license is in `LICENSES.txt`.
 
 ## Legal
 
-FIFA Street 2 is a trademark of Electronic Arts. This project has no relation to Electronic Arts, FIFA or Nintendo. It
+FIFA Street 2 is a trademark of Electronic Arts. Nintendo Switch is a trademark of Nintendo; the
+controller picture only shows where the buttons are. This project has no relation to Electronic Arts, FIFA or Nintendo. It
 contains no game data; `street2.nro` contains code translated from the player's own `default.xbe`. The code of street2-nx
 is licensed under the GNU General Public License version 3 (`LICENSE`), as mvp-nx's and street-nx's are.

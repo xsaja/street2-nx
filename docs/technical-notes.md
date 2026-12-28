@@ -81,6 +81,37 @@ so the count the game divides by pixels is not the real one. Upgrade when a visi
 The loading bar draws only its new piece over the frame before. `gpu::g_swap_keeps_back_buffer` (set in
 `game_info.cpp`) copies each shown frame into the next back buffer, as `D3DSWAPEFFECT_COPY` would.
 
+## 16:9 at 720p
+
+`xbox_720p = true` offers the game its own 720p mode, which it draws in 16:9 with the menus and the HUD in proportion.
+Three menu screens still clipped a picture at the 4:3 edge; `hooks.cpp` (`kSides`, on `sub_00178DD0`, which draws one shape
+of a menu) widens them. The black bars of the opening scene and the replays are the game's own.
+
+## Buttons and controllers
+
+- The controller is always read by position, so a match plays as on an Xbox controller. Only the menus go by letter: the
+  game asks "is this action pressed" through `sub_0010DA80(pad, action)`, with a table at `+0x34C` (16 bytes an action,
+  filled by `sub_0010A9F0`), and the hook swaps the buttons of the menu actions there.
+- The pictures in `switch/textures/` replace the game's by the hash of the texture. `tools/make_glyphs.py` draws the
+  buttons and `tools/make_pads.py` the controller; neither holds game art. The D3D12 build shows the game's own.
+- `text_patch.cpp` changes START and the Xbox mentions in the texts of `locale.big`. Japanese is left as it is.
+- `switch/controllers.h` decides which controller is which player, without libnx, so `tools/test_controllers.cpp` tests it
+  on the PC. The console's controller screen pairs and splits the Joy-Cons; the port never changes their assignment. A
+  Bluetooth cut of less than a second is hidden from the game.
+
+## Unlocks
+
+The four settings change the answer the game gets, never the saved lock:
+
+- venues and clothes: `sub_00037DA0(kind, id, id2)` ("is it locked?") answers no;
+- venues and players: four `[[hook]]` of `game/config/game.toml` (0x39B90, 0x39CAA, 0x382B7, 0x382E5), where the game reads
+  the lock itself;
+- tricks: the game's own cheat flag at 0x340FD1, read by `sub_00035800`.
+
+`sub_00035FB0` finds the entry and is also used by the purchases, so it is left alone. The locks are at `[0x327DA8]+0xA528`
+(12 bytes an entry, the lock at +8) and the tricks' at `+0x1E360` (24 of 0x160 bytes, the lock at +0xC). They were
+compared before and after playing, saving and buying with everything on: only what was bought changed.
+
 ## Log and performance
 
 - The log is written by its own thread (`core/log.cpp`), so a line never waits for the SD card under a lock.
@@ -91,16 +122,17 @@ The loading bar draws only its new piece over the frame before. `gpu::g_swap_kee
   skips marking them used (`render_thread.cpp`).
 - **PGO**: `switch/CMakeLists.txt` (`STREET2_PGO` = `generate` or `use`), `switch/pgo.cpp` writes the counters to
   `sdmc:/switch/street2-nx/pgo/session-NN.stream` (every 60 s and at exit), `tools/pgo_merge.ps1` merges them into the
-  `.gcda` files of `build-switch`. The guest code is built with `-fomit-frame-pointer -fno-math-errno`. The profile
-  matches only the code it was taken from: after a code change, build the instrumented NRO again and play it.
+  `.gcda` files of `build-switch`. The guest code is built with `-fomit-frame-pointer -fno-math-errno`. A function that
+  changes loses its profile (GCC warns with `-Wcoverage-mismatch`), the others keep it: after a change to hot code, build
+  the instrumented NRO again and play it.
 
 ## Open points
 
 - The Gamebreaker's red or blue tint: compare with the D3D12 build, which has real occlusion queries.
 - The screen's dark replay on D3D12 and sepia on Vulkan: probably the game's own fade and filter; not confirmed.
 - Pauses of 3 to 4 seconds when a movie opens, and frames up to about 50 ms in the first loads: profile them.
-- Triggers: L and R are the Xbox triggers in `switch/input.cpp`. Mapping them to ZL/ZR instead is under study; it
-  changes the input code, so it needs a new PGO profile.
+- PC only: loading a match from Play Now sometimes crashes in `sub_0004FBA0` (it reads guest 0x0C, a player created from
+  empty data). Probably the loader race of *Threads* above, as the PC builds do not pin the guest threads.
 
 ## Options left off
 

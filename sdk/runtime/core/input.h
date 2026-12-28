@@ -19,6 +19,16 @@ void Rumble(int port, uint16_t left, uint16_t right);
 // before the process ends: libnx closes HID on exit while the guest's input thread still polls, and a call on the
 // closed service aborts the program (the console's "closed because of an error")
 void Stop();
+// the system's controller screen, where each player picks a controller and a Joy-Con pair becomes two controllers. It is
+// asked for by the menu (AskPairing), or by the game's own screen for picking sides when the controllers have changed
+// (PairingScreen, each time that screen is seen). The main thread shows it (ShowPairing, from its loop) while the title
+// thread waits (WaitPairing, once a frame), so the game stands still
+void AskPairing();
+void PairingScreen();
+void WaitPairing();
+void ShowPairing();
+#else
+inline void PairingScreen() {}
 #endif
 
 }  // namespace input

@@ -1,12 +1,13 @@
 # FIFA Street 2 for Switch - settings (this file goes next to street2.nro, in sdmc:/switch/street2-nx/)
 # If you delete it, the game uses these same defaults.
+# Most of what is here can also be changed in the game: press - and R3 (the right stick) together.
 # The Switch has no display_mode, width or height: the resolution is the screen's
 # (1280x720 handheld, 1920x1080 docked).
 
 # Internal resolution in % of the screen's height (100 = native). Lower it (75, say) if the game is slow.
 render_percent = 100
 
-# Frame rate cap (0 = none). 60 by default: FIFA Street 2 holds 60 fps in matches on the handheld (docked not tested yet).
+# Frame rate cap (0 = none). 60 by default, the speed of the original game.
 # The log writes the real frame rate every 10 s ("perf:" lines).
 fps_cap = 60
 
@@ -41,8 +42,9 @@ frame_pacing = "vsync"
 # Vertical sync (no tearing).
 vsync = true
 
-# false (default for FIFA Street, the tested setup): a stock 480 Xbox. true: the game believes the TV is a 720p HDTV.
-xbox_720p = false
+# true: the game's own 720p mode, drawn at the screen's full 16:9 resolution, with the HUD in its right proportions.
+# false: its 480p widescreen mode (0.1.0's default): the picture and the HUD are widened to fill the screen.
+xbox_720p = true
 
 # The console language the game starts in (as the Xbox dashboard's): "auto" follows the Switch's system language;
 # or "en", "es", "fr", "de", "it", "pt", "ja", "ko", "zh" (the game itself may only have some of them).
@@ -52,10 +54,24 @@ language = "auto"
 # 0 = only what the game asks for.
 anisotropic_filtering = 4
 
-# A/B/X/Y: false (default) = by position, as on an Xbox controller: bottom B = Xbox A, right A = Xbox B,
-# left Y = Xbox X, top X = Xbox Y (the button the game shows sits where you press). true = by letter (A = Xbox A).
+# A/B/X/Y in the menus: "letter" (default) = A accepts and B goes back. "position" = as they lie on an Xbox controller,
+# B accepts and A goes back. A match is the same with both, as on an Xbox controller: A shoots, B is the low pass, Y the
+# high pass and X the random trick. The game shows the right ones.
 # L and R are the Xbox L and R triggers; ZL and ZR are the Xbox controller's white and black buttons.
-buttons_by_name = false
+face_buttons = "letter"
+
+# The two buttons that open and close the in-game menu: "minus+r3" (default), "l3+r3" or "plus+minus".
+menu_buttons = "minus+r3"
+
+# true: everything is available without winning or buying it: venues, players, the player creator's clothes and tricks.
+# Your saved progress is not changed: with false again, the game is as it was.
+unlock_venues = false
+unlock_players = false
+unlock_kits = false
+unlock_tricks = false
+
+# true: the frame rate in a corner of the screen.
+show_fps = false
 
 # Clocks in MHz (0 = the console's own, untouched). Applied at start and when docking or undocking, and the console's
 # are restored on exit. Caps: CPU 1785, GPU 921, memory 1600 (the official maximums).

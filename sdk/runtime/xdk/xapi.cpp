@@ -145,7 +145,13 @@ HLE_STDCALL(XInputSetState, 2) {
     }
     uint32_t fb = a[1];
     // XINPUT_FEEDBACK_HEADER is dwStatus, hEvent and 58 reserved bytes, the rumble follows
-    input::Rumble(int(port), R16(fb + 66), R16(fb + 68));
+    const uint16_t left = R16(fb + 66), right = R16(fb + 68);
+    static unsigned rumbles = 0;
+    if ((left || right) && rumbles < 40) {
+        ++rumbles;
+        LOGR("xapi: port=%u rumble left=%u right=%u", port, left, right);
+    }
+    input::Rumble(int(port), left, right);
     W32(fb, 0);
     if (uint32_t ev = R32(fb + 4))
         if (ObjectRef o = FromHandle(ev)) SetEvent(*o);
