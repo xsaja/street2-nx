@@ -42,7 +42,7 @@ if(EXISTS ${GEN}/x86_func_mapping.cpp)
     endforeach()
 endif()
 # the version: the log and the NACP
-set(STREET2_VERSION "0.2.0")
+set(STREET2_VERSION "0.2.1")
 file(CONFIGURE OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/build_info.h CONTENT "#define STREET2_NX_BUILD \"switch-${STREET2_VERSION}\"\n")
 # the time of each build, in the log's first line (which NRO ran)
 add_custom_target(build_stamp COMMAND ${CMAKE_COMMAND} -DOUT=${CMAKE_CURRENT_BINARY_DIR}/build_stamp.h

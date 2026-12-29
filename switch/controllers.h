@@ -47,6 +47,12 @@ inline Reading Sideways(Half half, const Reading& raw) {
     return r;
 }
 
+// L with ZL and R with ZR, the others as they are: the triggers setting
+inline uint64_t SwapTriggers(uint64_t b) {
+    const uint64_t upper = b & (kL | kR), lower = b & (kZL | kZR);
+    return (b & ~uint64_t(kL | kR | kZL | kZR)) | upper << 2 | lower >> 2;
+}
+
 constexpr int kPlayers = 4, kSources = 9;  // the console's own rails, then the system's numbers 1 to 8
 constexpr uint32_t kGraceMs = 1000;
 

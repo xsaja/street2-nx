@@ -14,7 +14,7 @@
 
 namespace menu {
 
-std::atomic<bool> g_unlock[4]{};
+std::atomic<bool> g_unlock[4]{}, g_zl_triggers{false};
 
 namespace {
 
@@ -52,6 +52,7 @@ void LoadSettings(const void* table) {
     SetButtons(t["menu_buttons"].value_or(std::string(ButtonsName())));
     g_letter = t["face_buttons"].value_or(std::string("letter")) != "position";
     g_smaa = t["smaa"].value_or(g_smaa);
+    g_zl_triggers = t["triggers"].value_or(std::string("l_r")) == "zl_zr";
     for (int i = 0; i < 4; i++) g_unlock[i] = t[kUnlockKeys[i]].value_or(false);
     // 0.1.0 wrote its own default there, the stretched 480p picture, and buttons_by_name; face_buttons came with 0.2.0
     if (t.contains("buttons_by_name") && !t.contains("face_buttons") && !t["xbox_720p"].value_or(true)) {
@@ -64,6 +65,7 @@ void SaveSettings(void* table) {
     toml::table& t = *static_cast<toml::table*>(table);
     t.insert("show_fps", g_show_fps);
     t.insert("menu_buttons", ButtonsName());
+    t.insert("triggers", g_zl_triggers ? "zl_zr" : "l_r");
     for (int i = 0; i < 4; i++) t.insert(kUnlockKeys[i], g_unlock[i].load());
     // the Switch host has put its own there already: insert leaves those as they are
     t.insert("face_buttons", g_letter ? "letter" : "position");
@@ -129,6 +131,14 @@ void InitSettings() {
              "same: A shoots and B passes."},
             {{Quoted("letter"), {"Switch", "Switch"}}, {Quoted("position"), {"Xbox", "Xbox"}}},
             Quoted(g_letter ? "letter" : "position"));
+    add(1, "triggers", {"Gatillos", "Triggers"},
+        {"Los gatillos del juego: L y R, o ZL y ZR. Los otros dos pasan a ser el blanco y el negro del mando de Xbox. "
+         "Los dibujos del juego no cambian.",
+         "The game's triggers: L and R, or ZL and ZR. The other two become the Xbox pad's white and black buttons. The "
+         "game's pictures stay the same."},
+        {{Quoted("l_r"), {"L y R", "L and R"}}, {Quoted("zl_zr"), {"ZL y ZR", "ZL and ZR"}}},
+        [] { return Quoted(g_zl_triggers ? "zl_zr" : "l_r"); },
+        [](const std::string& t) { g_zl_triggers = t == Quoted("zl_zr"); });
     restart(1, "language", {"Idioma", "Language"},
             {"Automático usa el de la consola. El juego está en español y en inglés.",
              "Automatic follows the console's. The game is in English and Spanish."},

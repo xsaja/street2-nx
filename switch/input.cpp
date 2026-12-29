@@ -1,7 +1,7 @@
 // controllers through libnx's HID: which is which player, and a single Joy-Con held sideways, are in controllers.h. The
 // face buttons as they lie on an Xbox pad: bottom B is the Xbox A, right A is B, left Y is X, top X is Y. So a match plays
 // as it did there; the menus go by letter all the same (game/hooks.cpp), unless face_buttons = "position". L and R are the triggers, which the game shows as L and R; ZL and ZR the
-// white and black buttons; + is Start and - is Back.
+// white and black buttons (triggers = "zl_zr" swaps the pairs); + is Start and - is Back.
 #include "core/input.h"
 
 #include <switch.h>
@@ -13,6 +13,7 @@
 #include <mutex>
 
 #include "app/app.h"
+#include "common/menu.h"
 #include "controllers.h"
 #include "core/log.h"
 #include "host.h"
@@ -115,7 +116,10 @@ void Update(bool force = false) {
         s.now = {};
         if (!style) continue;
         const HidAnalogStickState l = padGetStickPos(&s.pad, 0), r = padGetStickPos(&s.pad, 1);
-        s.now = controllers::Sideways(i ? HalfOf(style) : Half::kNone, {padGetButtons(&s.pad), {l.x, l.y}, {r.x, r.y}});
+        const Half half = i ? HalfOf(style) : Half::kNone;
+        s.now = controllers::Sideways(half, {padGetButtons(&s.pad), {l.x, l.y}, {r.x, r.y}});
+        // a single Joy-Con's triggers are always SL and SR
+        if (menu::g_zl_triggers && half == Half::kNone) s.now.buttons = controllers::SwapTriggers(s.now.buttons);
     }
     int before[kPlayers];
     for (int p = 0; p < kPlayers; p++) before[p] = g_seats.There(p) ? g_seats.Source(p) : -2;

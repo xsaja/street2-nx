@@ -176,8 +176,8 @@ uint32_t NavOf(const input::Pad& p) {
     const int ok = g_host.by_letter ? 1 : 0;  // the pad comes by position: the Switch's A is the Xbox's B
     if (p.analog[ok] > 64) n |= kOk;
     if (p.analog[1 - ok] > 64) n |= kBack;
-    if (p.analog[6] > 64) n |= kL;
-    if (p.analog[7] > 64) n |= kR;
+    if (p.analog[6] > 64 || p.analog[5] > 64) n |= kL;  // L or ZL, whichever is the trigger
+    if (p.analog[7] > 64 || p.analog[4] > 64) n |= kR;
     return n;
 }
 

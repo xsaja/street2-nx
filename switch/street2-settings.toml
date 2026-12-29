@@ -60,6 +60,10 @@ anisotropic_filtering = 4
 # L and R are the Xbox L and R triggers; ZL and ZR are the Xbox controller's white and black buttons.
 face_buttons = "letter"
 
+# The game's triggers: "l_r" (default) = L and R, "zl_zr" = ZL and ZR, with L and R as the white and black buttons.
+# The game's pictures go on showing L and R. On a single Joy-Con they are always SL and SR.
+triggers = "l_r"
+
 # The two buttons that open and close the in-game menu: "minus+r3" (default), "l3+r3" or "plus+minus".
 menu_buttons = "minus+r3"
 

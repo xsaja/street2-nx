@@ -59,6 +59,8 @@ extern uint16_t g_buttons;  // the two that open it, as input::Pad::buttons has 
 enum Unlock { kKits, kPlayers, kVenues, kTricks };
 extern std::atomic<bool> g_unlock[4];
 
+extern std::atomic<bool> g_zl_triggers;  // triggers: ZL and ZR are the game's triggers, L and R its white and black buttons
+
 // menu_settings.cpp: the settings' own part of GameInfo's load and save, and the menu's rows
 void LoadSettings(const void* table);
 void SaveSettings(void* table);

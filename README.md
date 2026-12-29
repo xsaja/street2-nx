@@ -67,6 +67,9 @@ In the menus A accepts and B goes back. In a match **A shoots, B is the low pass
 `face_buttons = "position"` makes the menus go by place too: B accepts and A goes back. It replaces 0.1.0's
 `buttons_by_name`.
 
+`triggers = "zl_zr"` puts the triggers on ZL / ZR and white / black on L / R; the game's pictures go on showing L and R. It
+is in the in-game menu too (*Triggers*).
+
 **Single Joy-Cons**, held sideways: the console's controller screen opens on Pick Sides when the connected controllers
 have changed, or from the in-game menu (*Controllers*); press SL and SR on each Joy-Con there. SL and SR are the triggers
 and + or - is Start. Hold the stick clicked in to use it as the trick stick. There is no D-pad, so no taunts.
@@ -76,7 +79,7 @@ With the Joy-Cons on the console in use, they are player 1 and a wireless contro
 ## In-game menu
 
 **- and R3** (click the right stick) together open and close it. The game keeps running underneath: pause the match
-first. It changes the picture mode, resolution, filtering, FPS cap, menu buttons, language and controllers, and saves
+first. It changes the picture mode, resolution, filtering, FPS cap, menu buttons, triggers, language and controllers, and saves
 what you change. The settings marked * apply the next time the game starts.
 
 It can also open what is still locked. All four are off by default:
